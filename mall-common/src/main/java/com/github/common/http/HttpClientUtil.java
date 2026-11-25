@@ -291,9 +291,7 @@ public class HttpClientUtil {
     private static Map<String, Object> handleHeader(HttpHeaders headers) {
         Map<String, Object> header = new LinkedHashMap<>();
         for (Map.Entry<String, List<String>> entry : headers.map().entrySet()) {
-            String key = entry.getKey();
-            String value = String.join(",", entry.getValue());
-            header.put(key, value);
+            header.put(entry.getKey(), String.join(",", entry.getValue()));
         }
         return header;
     }
